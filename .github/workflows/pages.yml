@@ -1,0 +1,39 @@
+name: Publish Black Hole Space
+
+on:
+  push:
+    branches: [main]
+  discussion:
+    types: [created, edited, deleted, transferred, category_changed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  discussions: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: black-hole-space-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Assemble site and public discussion lists
+        run: python3 scripts/build_pages.py
+        env:
+          BLACK_HOLE_DISCUSSIONS_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deploy
