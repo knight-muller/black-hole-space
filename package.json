@@ -1,0 +1,7 @@
+{
+  "name": "black-hole-space",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/cloudbase.mjs"
+  }
+}
