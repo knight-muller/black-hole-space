@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="黑洞空间 · 技术文档与项目，收录 2026 年智能救援小车的实拍、演示及机械设计资料。">
+  <title>黑洞空间 · 技术文档与项目</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳转到内容</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>黑洞空间</a>
+      <nav aria-label="导航"><a href="./projects/">项目仓库</a><a href="#community">开发动态</a><a href="#docs">技术文档</a></nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <div class="shell hero-inner">
+        <h1>黑洞空间</h1>
+        <p>技术文档与项目</p>
+        <a class="button" href="#projects">查看项目</a>
+      </div>
+    </div>
+
+    <section class="shell section" id="projects">
+      <h2>项目</h2>
+      <article class="project">
+        <div class="project-intro">
+          <div>
+            <p class="label">2026 年工训赛</p>
+            <h3>2026年智能救援小车</h3>
+            <p>面向竞赛救援任务设计的小车，通过视觉识别、双轮差速底盘和舵机机构完成目标接近、转运和投放。</p>
+            <ul class="tags" aria-label="项目技术"><li>K230</li><li>STM32</li><li>FreeRTOS</li><li>SolidWorks</li></ul>
+            <div class="actions">
+              <a class="button" href="#demos">看演示</a>
+              <a class="text-link" href="#cad">获取 CAD 文件</a>
+            </div>
+          </div>
+          <figure class="vehicle">
+            <img src="./assets/rescue-car/vehicle.jpg" alt="智能救援小车的绿色底盘、摄像头和前部圆框机构" width="1706" height="1280">
+            <figcaption>救援小车实拍</figcaption>
+          </figure>
+        </div>
+
+        <section id="demos" class="part" aria-labelledby="demos-title">
+          <h4 id="demos-title">演示视频</h4>
+          <div class="videos">
+            <figure><video controls playsinline preload="none" poster="./assets/rescue-car/demo-1.jpg" aria-label="演示 1" src="./assets/rescue-car/demo-1.mp4"></video><figcaption>演示 1</figcaption></figure>
+            <figure><video controls playsinline preload="none" poster="./assets/rescue-car/demo-2.jpg" aria-label="演示 2" src="./assets/rescue-car/demo-2.mp4"></video><figcaption>演示 2</figcaption></figure>
+            <figure><video controls playsinline preload="none" poster="./assets/rescue-car/demo-3.jpg" aria-label="演示 3" src="./assets/rescue-car/demo-3.mp4"></video><figcaption>演示 3</figcaption></figure>
+          </div>
+        </section>
+
+        <section id="cad" class="part cad" aria-labelledby="cad-title">
+          <div>
+            <h4 id="cad-title">CAD 文件</h4>
+            <p>救援小车第二版.zip · 740.84 MB · SolidWorks、STEP、STL</p>
+          </div>
+          <a class="button" href="https://scnwfv9d6oti.feishu.cn/wiki/JPqSwksSpip6VMkvYfhc3pmbnnf">在飞书查看附件</a>
+        </section>
+      </article>
+    </section>
+
+    <section class="shell section community" id="community">
+      <div class="section-top">
+        <div>
+          <h2>开发动态</h2>
+          <p>浏览大家分享的项目。发帖和点赞使用 GitHub 账号。</p>
+        </div>
+        <a class="button" href="https://github.com/knight-muller/black-hole-space/discussions/new?category=show-and-tell">发布项目</a>
+      </div>
+      <div class="discussion-list"><!-- COMMUNITY_POSTS --></div>
+      <a class="text-link" href="https://github.com/knight-muller/black-hole-space/discussions/categories/show-and-tell">在 GitHub 查看广场</a>
+    </section>
+
+    <section class="shell section docs" id="docs">
+      <div class="section-top">
+        <div><h2>技术文档</h2><p>项目设计记录与调试笔记。</p></div>
+        <a class="button" href="https://github.com/knight-muller/black-hole-space/discussions/new?category=announcements">发布技术文档</a>
+      </div>
+      <div class="discussion-list"><!-- TECH_DOCUMENTS --></div>
+      <div class="doc-grid">
+        <article><h3>机械结构</h3><p>底盘采用双轮差速设计。通过两侧轮速差完成转向，前部圆框配合舵机执行目标投放。</p></article>
+        <article><h3>视觉与串口通信</h3><p>K230 根据视觉识别结果推送运动指令。STM32F407ZGT6 经 USART1 接收单字符指令，通信参数为 115200、8N1。</p></article>
+        <article><h3>FreeRTOS 任务</h3><p>运动任务执行底盘与舵机动作，姿态任务读取 MPU6050 识别安全区斜坡。通信超时后停车。</p></article>
+      </div>
+      <a class="text-link" href="https://scnwfv9d6oti.feishu.cn/wiki/JPqSwksSpip6VMkvYfhc3pmbnnf">查看飞书原方案</a>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="shell">黑洞空间</div></footer>
+</body>
+</html>
