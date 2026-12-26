@@ -104,7 +104,8 @@ def build():
     }
     page = re.sub(r"<!-- (COMMUNITY_POSTS|TECH_DOCUMENTS) -->", lambda match: content[match[1]], page)
     DESTINATION.mkdir(exist_ok=True)
-    (DESTINATION / "index.html").write_text(page, encoding="utf-8")
+    shutil.copytree(ROOT / "mirror", DESTINATION, dirs_exist_ok=True)
+    (DESTINATION / "discussions.html").write_text(page, encoding="utf-8")
     shutil.copy2(ROOT / "styles.css", DESTINATION)
     shutil.copytree(ROOT / "assets", DESTINATION / "assets", dirs_exist_ok=True)
     print(f"Published {len(feeds['COMMUNITY_POSTS'])} projects and {len(feeds['TECH_DOCUMENTS'])} new technical documents")
